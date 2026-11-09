@@ -66,7 +66,7 @@ export default function CodeReveal() {
   }, [reduce]);
 
   return (
-    <section ref={ref} className={`code-reveal${reduce ? ' still' : ''}`} aria-labelledby="cr-title">
+    <section ref={ref} data-theme="dark" className={`code-reveal${reduce ? ' still' : ''}`} aria-labelledby="cr-title">
       <div className="cr-stage">
         <div className="cr-live" aria-hidden="true">
           <div className="cr-scroll"><CodeBlock /><CodeBlock /></div>

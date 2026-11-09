@@ -5,6 +5,17 @@
     <link rel="icon" type="image/png" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#000000" />
+    <!-- Apply the theme before first paint (saved choice, else the OS setting) so there's no flash. -->
+    <script>
+      (function () {
+        var t = 'dark';
+        try {
+          var s = localStorage.getItem('theme');
+          t = s === 'light' || s === 'dark' ? s : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script>
     <title>Tanmay Shelar · Software & AI Engineer</title>
     <meta name="description" content="Full-stack, iOS and applied-AI engineer. Three years of production healthcare data at Zocdoc, now building privacy-first and AI systems at ASU. Available December 2026." />
     <meta property="og:type" content="website" />

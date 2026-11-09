@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { EDUCATION, FORM, LINKS, NEWS } from '../content';
 import { useInView } from '../hooks';
 import { Odometer, SplitReveal, TypeHeading } from '../components/Motion';
-import { GitHubLogo, Icon, LinkedInLogo, MailLogo, YouTubeLogo } from '../components/icons';
+import { GitHubLogo, Icon, LinkedInLogo, Logo, MailLogo, YouTubeLogo } from '../components/icons';
 
 export function Education() {
   const [ref, inView] = useInView({ threshold: 0.3 });
@@ -18,8 +18,8 @@ export function Education() {
             </div>
             <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
               {e.logo
-                ? <img src={e.logo} alt={e.school} className="logo" style={{ height: 30 }} />
-                : <span className="org-chip" style={{ fontSize: 15 }}><span className="ico" style={{ width: 30, height: 30, color: e.color, background: `${e.color}22`, border: `1px solid ${e.color}5a` }}><Icon name="building" size={16} width={2} /></span>{e.school}</span>}
+                ? <Logo logo={e.logo} alt={e.school} className="logo" style={{ height: 30 }} />
+                : <span className="org-chip" style={{ fontSize: 15 }}><span className="ico" style={{ width: 30, height: 30, color: e.color, background: `color-mix(in srgb, ${e.color} 13%, transparent)`, border: `1px solid color-mix(in srgb, ${e.color} 35%, transparent)` }}><Icon name="building" size={16} width={2} /></span>{e.school}</span>}
               <span className="tag" style={{ fontWeight: 400, fontSize: 13 }}>{e.dates}</span>
             </div>
             <div style={{ position: 'relative' }}>
@@ -52,11 +52,11 @@ export function News() {
           <span className="thumb">
             <img src={tv.thumb} alt="ABC15 Arizona news segment: a dust storm rolling over the Phoenix area" className="cover" loading="lazy" />
             <span className="shade" aria-hidden="true" />
-            <span className="live-badge"><span className="pulse" style={{ width: 7, height: 7, background: '#ff375f', color: '#ff375f' }} aria-hidden="true" />On TV · {tv.outlet}</span>
+            <span className="live-badge"><span className="pulse" style={{ width: 7, height: 7, background: '#ff375f', color: 'var(--c-pink)' }} aria-hidden="true" />On TV · {tv.outlet}</span>
             <span className="center-overlay"><YouTubeLogo width={104} /></span>
           </span>
           <span className="body">
-            <span className="kicker-sm" style={{ fontSize: 13, color: '#ff9f0a' }}>{tv.date} · {tv.topic}</span>
+            <span className="kicker-sm" style={{ fontSize: 13, color: 'var(--c-orange)' }}>{tv.date} · {tv.topic}</span>
             <SplitReveal as="span" className="title" delay={0.15}>{tv.title}</SplitReveal>
             <span style={{ fontSize: 17, lineHeight: 1.5, color: 'var(--text-2)' }}>{tv.note}</span>
             <span style={{ fontSize: 17, color: 'var(--link)', marginTop: 4 }}>Watch on YouTube ›</span>
@@ -88,7 +88,7 @@ const PROFILES = [
   { href: LINKS.github, label: 'GitHub', sub: 'github.com/1110tanmay', icon: <GitHubLogo />, external: true },
   { href: LINKS.linkedin, label: 'LinkedIn', sub: 'linkedin.com/in/tanmay-shelar', icon: <LinkedInLogo />, external: true },
   { href: `mailto:${LINKS.email}`, label: 'Email', sub: LINKS.email, icon: <MailLogo />, tile: 'linear-gradient(180deg, #5ac8fa 0%, #0071e3 100%)' },
-  { href: LINKS.resume, label: 'Resume', sub: 'Latest version, PDF', icon: <Icon name="doc" size={22} color="#f5f5f7" />, external: true },
+  { href: LINKS.resume, label: 'Resume', sub: 'Latest version, PDF', icon: <Icon name="doc" size={22} color="var(--text)" />, external: true },
 ];
 
 export function Contact() {
@@ -134,7 +134,7 @@ export function Contact() {
             parts={[{ text: "Let's build " }, { text: 'something together.', className: 'grad-text', style: { backgroundImage: 'linear-gradient(90deg, #2997ff, #bf5af2)' } }]}
           />
           <SplitReveal style={{ margin: 0, fontSize: 19, lineHeight: 1.5, color: 'var(--text-2)', maxWidth: 520 }} delay={0.1}>Open to full-time Software Engineering and AI roles from December 2026. Worst case, we exchange a few good emails.</SplitReveal>
-          <nav aria-label="Profiles" style={{ display: 'flex', flexDirection: 'column', marginTop: 8, borderTop: '1px solid rgba(255,255,255,.1)' }}>
+          <nav aria-label="Profiles" style={{ display: 'flex', flexDirection: 'column', marginTop: 8, borderTop: '1px solid rgba(var(--ink), .1)' }}>
             {PROFILES.map((p) => (
               <a key={p.label} className="profile-row" href={p.href} {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
@@ -173,7 +173,7 @@ export function Contact() {
           <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" />
           <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
             <button type="submit" className="btn-light" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send message'}</button>
-            <p role="status" aria-live="polite" style={{ margin: 0, fontSize: 15, color: status === 'error' ? '#ff6961' : '#30d158' }}>
+            <p role="status" aria-live="polite" style={{ margin: 0, fontSize: 15, color: status === 'error' ? 'var(--c-red)' : 'var(--c-green)' }}>
               {status === 'sent' && `Thanks, ${sentTo}. It's in my inbox; I'll reply within a day.`}
               {status === 'error' && <>That didn't go through. Please email me at <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>.</>}
             </p>

@@ -67,9 +67,9 @@ export default function Hero({ onAsk }) {
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <div className="avail" data-reveal="">
-            <span className="pulse" style={{ background: '#30d158', color: '#30d158' }} aria-hidden="true" />
+            <span className="pulse" style={{ background: '#30d158', color: 'var(--c-green)' }} aria-hidden="true" />
             <strong>Available December 2026</strong>
-            <span aria-hidden="true" style={{ color: '#48484a' }}>·</span>
+            <span aria-hidden="true" style={{ color: 'var(--text-4)' }}>·</span>
             <span>OPT, STEM extension eligible</span>
           </div>
 
@@ -100,7 +100,7 @@ export default function Hero({ onAsk }) {
               <span className="center-overlay" style={{ background: 'rgba(0,0,0,.2)' }}><YouTubeLogo width={34} /></span>
             </span>
             <span className="stack-col">
-              <span className="kicker-sm" style={{ color: '#ff9f0a' }}>Featured on {NEWS.tv.outlet}</span>
+              <span className="kicker-sm" style={{ color: 'var(--c-orange)' }}>Featured on {NEWS.tv.outlet}</span>
               <span style={{ fontSize: 15, fontWeight: 600 }}>{NEWS.tv.topic} interview</span>
               <span style={{ fontSize: 13, color: 'var(--link)' }}>Watch on YouTube ›</span>
             </span>

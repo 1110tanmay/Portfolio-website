@@ -63,7 +63,7 @@ export function AwardsStage({ glow }) {
       <div className="award-text" aria-live="off">
         {AWARDS.map((a, i) => (
           <div key={a.src} className={i === current ? 'on' : ''} aria-hidden={i !== current}>
-            <span className="kicker-sm" style={{ color: '#ffd60a' }}>Engineering recognition · {i + 1} of {AWARDS.length}</span>
+            <span className="kicker-sm" style={{ color: 'var(--c-gold)' }}>Engineering recognition · {i + 1} of {AWARDS.length}</span>
             <span className="title">{a.title}</span>
             <span className="code-tag">{a.tag}</span>
             <span className="quote">“{a.quote}”</span>
@@ -77,7 +77,7 @@ export function AwardsStage({ glow }) {
 export function IconStage({ glow, icon, caption }) {
   return (
     <div className="stage icon-stage" style={glowBg(glow)} aria-hidden="true">
-      <Icon name={icon} size={96} width={1} color="#f5f5f7" />
+      <Icon name={icon} size={96} width={1} color="var(--text)" />
       <span>{caption}</span>
     </div>
   );

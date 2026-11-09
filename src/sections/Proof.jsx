@@ -1,7 +1,7 @@
 import { PILLARS, TILES } from '../content';
 import { useInView } from '../hooks';
 import { Odometer, SplitReveal, TypeHeading } from '../components/Motion';
-import { Icon } from '../components/icons';
+import { Icon, Logo } from '../components/icons';
 
 const GLOW_SPOT = {
   big: { size: 580, right: -180, bottom: -220 },
@@ -24,17 +24,17 @@ function Tile({ tile, index, active, onOpen }) {
       <div className="tile-top">
         {tile.org && (
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 12 }}>
-            <img src={tile.org.logo} alt={tile.org.alt} className={`logo${size === 'big' ? ' lg' : tile.org.sub ? ' sm' : ''}`} />
+            <Logo logo={tile.org.logo} alt={tile.org.alt} className={`logo${size === 'big' ? ' lg' : tile.org.sub ? ' sm' : ''}`} />
             {tile.org.sub && <span style={{ fontSize: size === 'big' ? 15 : 13, color: 'var(--text-3)' }}>{tile.org.sub}</span>}
           </span>
         )}
         {tile.chip && (
           <span className="org-chip">
-            <span className="ico" style={{ color: tile.chip.color, background: `${tile.chip.color}22`, border: `1px solid ${tile.chip.color}66` }}><Icon name={tile.chip.icon} size={14} width={2} /></span>
+            <span className="ico" style={{ color: tile.chip.color, background: `color-mix(in srgb, ${tile.chip.color} 13%, transparent)`, border: `1px solid color-mix(in srgb, ${tile.chip.color} 40%, transparent)` }}><Icon name={tile.chip.icon} size={14} width={2} /></span>
             {tile.chip.label}
           </span>
         )}
-        {tile.pill && <span className="tag" style={tile.pill.color ? { color: tile.pill.color, borderColor: `${tile.pill.color}66` } : undefined}>{tile.pill.text}</span>}
+        {tile.pill && <span className="tag" style={tile.pill.color ? { color: tile.pill.color, borderColor: `color-mix(in srgb, ${tile.pill.color} 40%, transparent)` } : undefined}>{tile.pill.text}</span>}
         {size === 'big' && <span className="plus" aria-hidden="true"><Icon name="plus" size={15} width={2.5} /></span>}
       </div>
 

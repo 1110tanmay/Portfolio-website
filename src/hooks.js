@@ -45,6 +45,52 @@ export function useTick(ms = 3600) {
   return tick;
 }
 
+// Theme preference: 'system' (follow the OS), 'light' or 'dark'. A saved choice lives in
+// localStorage; index.html applies it before first paint so there's no flash, and this hook
+// keeps <html data-theme> in sync, including live OS changes while on 'system'.
+const THEME_KEY = 'theme';
+const LIGHT_QUERY = '(prefers-color-scheme: light)';
+const THEME_ORDER = ['system', 'light', 'dark'];
+
+function readThemePref() {
+  try {
+    const v = localStorage.getItem(THEME_KEY);
+    return v === 'light' || v === 'dark' ? v : 'system';
+  } catch {
+    return 'system';
+  }
+}
+
+function subscribeLight(cb) {
+  const mq = window.matchMedia(LIGHT_QUERY);
+  mq.addEventListener('change', cb);
+  return () => mq.removeEventListener('change', cb);
+}
+
+export function useTheme() {
+  const [pref, setPref] = useState(readThemePref);
+  const systemLight = useSyncExternalStore(subscribeLight, () => window.matchMedia(LIGHT_QUERY).matches, () => false);
+  const resolved = pref === 'system' ? (systemLight ? 'light' : 'dark') : pref;
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = resolved;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolved === 'light' ? '#f5f5f7' : '#000000');
+  }, [resolved]);
+
+  const cycle = () => {
+    const next = THEME_ORDER[(THEME_ORDER.indexOf(pref) + 1) % THEME_ORDER.length];
+    setPref(next);
+    try {
+      if (next === 'system') localStorage.removeItem(THEME_KEY);
+      else localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // Storage blocked (private mode): the choice just won't persist.
+    }
+  };
+
+  return { pref, resolved, cycle, next: THEME_ORDER[(THEME_ORDER.indexOf(pref) + 1) % THEME_ORDER.length] };
+}
+
 // Apple-style scroll reveal. Every [data-reveal] element fades up into focus the first
 // time it enters the viewport; `--d` on the element staggers it. The hiding class is added
 // before first paint (layout effect), and only when the reveal can actually run, so content

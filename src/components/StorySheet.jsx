@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { GRAD, LINKS, NEWS } from '../content';
 import { Odometer, SplitReveal } from './Motion';
 import { DeviceStage, Slideshow } from './Visuals';
-import { GitHubLogo, Icon, YouTubeLogo } from './icons';
+import { GitHubLogo, Icon, Logo, YouTubeLogo } from './icons';
 
 // Native <dialog> gives focus trapping, Esc to close and focus return for free.
 export default function StorySheet({ sheet, onClose, onAsk }) {
@@ -42,7 +42,7 @@ function SheetBody({ sheet: s, onClose, onAsk }) {
 
       <div className="sheet-pad" style={{ paddingTop: 52, display: 'flex', flexDirection: 'column', gap: 14 }}>
         {s.logo
-          ? <img src={s.logo} alt={s.org} className="logo lg" style={{ alignSelf: 'flex-start', marginBottom: 6 }} />
+          ? <Logo logo={s.logo} alt={s.org} className="logo lg" style={{ alignSelf: 'flex-start', marginBottom: 6 }} />
           : <span className="role-pill" style={{ marginBottom: 6, fontSize: 14 }}><span className="dot" style={{ background: s.color, width: 8, height: 8 }} /><b>{s.org}</b></span>}
         <p className="chapter-kicker" style={{ color: s.color }}>{s.kicker}</p>
         <SplitReveal as="h2" by="chars" id="sheet-title" delay={0.12}>{s.title}</SplitReveal>
@@ -72,7 +72,7 @@ function SheetBody({ sheet: s, onClose, onAsk }) {
           {s.note && (
             <div>
               <h3 className="sheet-label" style={{ marginBottom: 10 }}>Why it exists</h3>
-              <p style={{ margin: 0, fontSize: 17, lineHeight: 1.55, color: '#d2d2d7' }}>{s.note}</p>
+              <p style={{ margin: 0, fontSize: 17, lineHeight: 1.55, color: 'var(--text-soft)' }}>{s.note}</p>
             </div>
           )}
           <div>
@@ -89,7 +89,7 @@ function SheetBody({ sheet: s, onClose, onAsk }) {
             <a href={s.arch.src} target="_blank" rel="noopener noreferrer" style={{ fontSize: 14 }}>Open full size ›</a>
           </div>
           <p style={{ margin: '0 0 16px', fontSize: 16, lineHeight: 1.55, color: 'var(--text-2)', maxWidth: 760 }}>{s.arch.note}</p>
-          <div style={{ borderRadius: 20, overflow: 'hidden', border: '1px solid rgba(255,255,255,.1)', background: s.arch.bg, display: 'flex', justifyContent: 'center' }}>
+          <div style={{ borderRadius: 20, overflow: 'hidden', border: '1px solid rgba(var(--ink), .1)', background: s.arch.bg, display: 'flex', justifyContent: 'center' }}>
             <img src={s.arch.src} alt={s.arch.alt} loading="lazy" style={{ display: 'block', width: '100%', maxHeight: 720, objectFit: 'contain' }} />
           </div>
         </div>

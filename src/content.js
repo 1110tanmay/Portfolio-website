@@ -2,8 +2,10 @@
 // Martha's system prompt is built from this file too, so the bot can't drift from the page.
 
 import portrait from './assets/portrait.jpg';
-import asuLogo from './assets/logos/asu.png';
-import zocdocLogo from './assets/logos/zocdoc.png';
+import asuDark from './assets/logos/asu.png';
+import asuLight from './assets/logos/asu-light.png';
+import zocdocDark from './assets/logos/zocdoc.png';
+import zocdocLight from './assets/logos/zocdoc-light.png';
 import tvThumb from './assets/news/abc15-valley-fever.jpg';
 import clinavis1 from './assets/clinavis/clinavis-1.jpg';
 import clinavis2 from './assets/clinavis/clinavis-2.jpg';
@@ -30,7 +32,13 @@ import awardNsync2 from './assets/zocdoc/award-nsync-mvp-2.jpg';
 import awardExtraMiler from './assets/zocdoc/award-extra-miler.jpg';
 import awardMingChan from './assets/zocdoc/award-ming-chan.jpg';
 
-export const LOGOS = { asu: asuLogo, zocdoc: zocdocLogo };
+// White-text artwork for the dark theme, official colors for the light theme (see <Logo>).
+export const LOGOS = {
+  asu: { dark: asuDark, light: asuLight },
+  zocdoc: { dark: zocdocDark, light: zocdocLight },
+};
+const asuLogo = LOGOS.asu;
+const zocdocLogo = LOGOS.zocdoc;
 
 // Contact form → Web3Forms → Tanmay's inbox. The access key is public by design (it can
 // only deliver to his inbox). Free plan only accepts browser submissions, not server/curl.
@@ -62,7 +70,7 @@ export const GRAD = {
   violet: 'linear-gradient(135deg, #bf5af2, #ff375f)',
   green: 'linear-gradient(135deg, #64d2ff, #30d158)',
   sky: 'linear-gradient(135deg, #64d2ff, #2997ff)',
-  white: 'linear-gradient(#f5f5f7, #f5f5f7)',
+  white: 'linear-gradient(var(--text), var(--text))',
 };
 
 // ── Hero: the 5-second skim for recruiters ──
@@ -107,7 +115,7 @@ export const TILES = [
     caption: 'Core body temperature, estimated entirely on a watch.',
     label: 'Plus or minus 0.2 degrees Celsius. Open the Smart Heat Tracker story' },
   { id: 'clinavis', sheet: 'clinavis', value: '99.99%', grad: GRAD.violet, glow: 'rgba(191,90,242,.44)',
-    chip: { icon: 'spark', label: 'Clinavis', color: '#bf5af2' },
+    chip: { icon: 'spark', label: 'Clinavis', color: 'var(--c-violet)' },
     caption: 'Role-attribution accuracy in AI clinical summaries.',
     label: '99.99 percent role-attribution accuracy. Open the Clinavis story' },
   { id: 'pipeline', sheet: 'zocdoc', value: '5h → 30m', grad: GRAD.cyan, glow: 'rgba(90,200,250,.4)',
@@ -119,7 +127,7 @@ export const TILES = [
     caption: 'Watch-to-phone sync reliability, under 200 ms.',
     label: '99.9 percent sync reliability. Open the Smart Heat Tracker story' },
   { id: 'atlas', size: 'wide', sheet: 'atlas', value: '15+', grad: GRAD.green, glow: 'rgba(48,209,88,.36)',
-    chip: { icon: 'globe', label: 'Elder Abuse Atlas · NIJ-funded', color: '#30d158' }, pill: { text: 'Now', color: '#30d158' },
+    chip: { icon: 'globe', label: 'Elder Abuse Atlas · NIJ-funded', color: 'var(--c-green)' }, pill: { text: 'Now', color: 'var(--c-green)' },
     caption: 'Contributors on a forensic research platform, where I ship today.',
     label: '15 plus contributors. Open the Elder Abuse Atlas story' },
   { id: 'gpa', size: 'wide', href: '#education', value: '3.85', grad: GRAD.white, glow: 'rgba(255,214,10,.2)',
@@ -129,9 +137,9 @@ export const TILES = [
 ];
 
 export const PILLARS = [
-  { icon: 'lock', color: '#30d158', title: 'Privacy by design.', body: 'Sensitive data stays where it belongs: on-device when possible, locked down when not.' },
-  { icon: 'bars', color: '#2997ff', title: 'Production-tested.', body: 'Three years of real integrations, real uptime and real compliance at Zocdoc.' },
-  { icon: 'spark', color: '#bf5af2', title: 'AI you can check.', body: 'Retrieval, reranking and self-critique, so answers fit the reader and hold up to scrutiny.' },
+  { icon: 'lock', color: 'var(--c-green)', title: 'Privacy by design.', body: 'Sensitive data stays where it belongs: on-device when possible, locked down when not.' },
+  { icon: 'bars', color: 'var(--c-blue)', title: 'Production-tested.', body: 'Three years of real integrations, real uptime and real compliance at Zocdoc.' },
+  { icon: 'spark', color: 'var(--c-violet)', title: 'AI you can check.', body: 'Retrieval, reranking and self-critique, so answers fit the reader and hold up to scrutiny.' },
 ];
 
 // ── Media ──
@@ -174,7 +182,7 @@ export const AWARDS = [
 // ── Story sheets ──
 export const SHEETS = {
   zocdoc: {
-    color: '#2997ff', glow: 'rgba(41,151,255,.32)', grad: GRAD.blue,
+    color: 'var(--c-blue)', glow: 'rgba(41,151,255,.32)', grad: GRAD.blue,
     logo: zocdocLogo, org: 'Zocdoc',
     kicker: 'Integration Engineering · Senior Integration Support Specialist · 2021–2024',
     title: 'Zocdoc',
@@ -194,7 +202,7 @@ export const SHEETS = {
     ask: 'Ask Martha about Zocdoc',
   },
   wearable: {
-    color: '#ff9f0a', glow: 'rgba(255,159,10,.3)', grad: GRAD.orange,
+    color: 'var(--c-orange)', glow: 'rgba(255,159,10,.3)', grad: GRAD.orange,
     logo: asuLogo, org: 'Arizona State University',
     kicker: 'Software Engineer (Contract) · Jan – Sep 2025',
     title: 'Smart Heat Tracker',
@@ -217,7 +225,7 @@ export const SHEETS = {
     ask: 'Ask Martha about this app',
   },
   clinavis: {
-    color: '#bf5af2', glow: 'rgba(191,90,242,.32)', grad: GRAD.violet,
+    color: 'var(--c-violet)', glow: 'rgba(191,90,242,.32)', grad: GRAD.violet,
     org: 'Clinavis',
     kicker: 'Lead AI & Software Developer · 2026',
     title: 'Clinavis',
@@ -242,7 +250,7 @@ export const SHEETS = {
     ask: 'Ask Martha about Clinavis',
   },
   atlas: {
-    color: '#30d158', glow: 'rgba(48,209,88,.28)', grad: GRAD.green,
+    color: 'var(--c-green)', glow: 'rgba(48,209,88,.28)', grad: GRAD.green,
     org: 'Elder Abuse Atlas · NIJ-funded',
     kicker: 'Software Developer · Aug 2026 – now · ASU Capstone',
     title: 'Elder Abuse Atlas',
@@ -260,7 +268,7 @@ export const SHEETS = {
     ask: 'Ask Martha about the Atlas',
   },
   ta: {
-    color: '#ffd60a', glow: 'rgba(255,214,10,.2)', grad: GRAD.gold,
+    color: 'var(--c-gold)', glow: 'rgba(255,214,10,.2)', grad: GRAD.gold,
     logo: asuLogo, org: 'Arizona State University',
     kicker: 'Instructional Aide · CSE 360 · Aug 2026 – now',
     title: 'Instructional Aide, CSE 360',
@@ -281,35 +289,35 @@ export const SHEETS = {
 // ── Journey ──
 export const CHAPTERS = [
   { key: 'zocdoc', label: '2021–24 · Zocdoc', role: 'Integration Engineering · Senior Integration Support Specialist', org: 'Zocdoc', logo: zocdocLogo,
-    kicker: 'Chapter 01 · 2021–2024', color: '#2997ff', glow: 'rgba(41,151,255,.34)', grad: 'linear-gradient(90deg, #2997ff, #5ac8fa)',
+    kicker: 'Chapter 01 · 2021–2024', color: 'var(--c-blue)', glow: 'rgba(41,151,255,.34)', grad: 'linear-gradient(90deg, #2997ff, #5ac8fa)',
     lead: 'Kept healthcare data', accent: 'in sync.',
     line: 'Three years in Integration Engineering: sync logic for 30+ practice-management systems, SQL pipelines over PHI and API tooling that validated 50+ integrations.',
     stats: [{ v: '30+', l: 'PMS sync integrations' }, { v: '99%', l: 'calendar-sync uptime' }, { v: '5h → 30m', l: 'pipeline runtime' }],
     visual: 'awards',
     actions: [{ label: 'Read more', sheet: 'zocdoc' }] },
   { key: 'wearable', label: '2025 · Wearable research', role: 'Software Engineer (Contract)', org: 'Arizona State University', logo: asuLogo,
-    kicker: 'Chapter 02 · Jan – Sep 2025', color: '#ff9f0a', glow: 'rgba(255,159,10,.34)', grad: 'linear-gradient(90deg, #ff9f0a, #ff453a)',
+    kicker: 'Chapter 02 · Jan – Sep 2025', color: 'var(--c-orange)', glow: 'rgba(255,159,10,.34)', grad: 'linear-gradient(90deg, #ff9f0a, #ff453a)',
     lead: 'Put a whole pipeline', accent: 'on a wrist.',
     line: 'Led Smart Heat Tracker, an iPhone + Apple Watch app that estimates core body temperature from live heart rate, with every byte of health data kept on the device.',
     stats: [{ v: '±0.2°C', l: 'temperature accuracy' }, { v: '99.9%', l: 'sync reliability' }, { v: '<200 ms', l: 'latency' }],
     visual: 'device',
     actions: [{ label: 'Read more', sheet: 'wearable' }, { label: 'GitHub ›', href: LINKS.smartheatRepo }] },
   { key: 'clinavis', label: '2026 · Clinavis', role: 'Lead AI & Software Developer', org: 'Clinavis',
-    kicker: 'Chapter 03 · 2026', color: '#bf5af2', glow: 'rgba(191,90,242,.34)', grad: 'linear-gradient(90deg, #bf5af2, #ff375f)',
+    kicker: 'Chapter 03 · 2026', color: 'var(--c-violet)', glow: 'rgba(191,90,242,.34)', grad: 'linear-gradient(90deg, #bf5af2, #ff375f)',
     lead: 'Taught AI', accent: "who's reading.",
     line: 'Clinavis turns dense clinical notes into summaries built for whoever opens them: physician, nurse or patient.',
     stats: [{ v: '99.99%', l: 'role attribution' }, { v: '3', l: 'engineers led' }, { v: '30 min', l: 'refresh cycles' }],
     visual: 'slides', slides: CLINAVIS_SHOTS,
     actions: [{ label: 'Read more', sheet: 'clinavis' }, { label: 'GitHub ›', href: LINKS.clinavisRepo }] },
   { key: 'atlas', label: 'Now · Elder Abuse Atlas', role: 'Software Developer · NIJ-funded', org: 'Elder Abuse Atlas', logo: asuLogo, logoAlt: 'Arizona State University',
-    kicker: 'Chapter 04 · Aug 2026 – now', color: '#30d158', glow: 'rgba(48,209,88,.3)', grad: 'linear-gradient(90deg, #64d2ff, #30d158)',
+    kicker: 'Chapter 04 · Aug 2026 – now', color: 'var(--c-green)', glow: 'rgba(48,209,88,.3)', grad: 'linear-gradient(90deg, #64d2ff, #30d158)',
     lead: 'Shipping with', accent: 'teams of 15+.',
     line: 'An NIJ-funded forensic research platform: Java and TypeScript validation, a 3D skeletal viewer and end-to-end tests, shipped through real PR review.',
     stats: [{ v: '15+', l: 'contributors' }, { v: '3D', l: 'skeletal-model viewer' }, { v: '2', l: 'build flavors under E2E' }],
     visual: 'slides', slides: ATLAS_SHOTS,
     actions: [{ label: 'Read more', sheet: 'atlas' }, { label: 'Try the beta ›', href: LINKS.atlasBeta }] },
   { key: 'ta', label: 'Now · Instructional Aide', role: 'Instructional Aide, CSE 360', org: 'Arizona State University', logo: asuLogo,
-    kicker: 'Chapter 05 · Aug 2026 – now', color: '#ffd60a', glow: 'rgba(255,214,10,.26)', grad: 'linear-gradient(90deg, #ffd60a, #ff9f0a)',
+    kicker: 'Chapter 05 · Aug 2026 – now', color: 'var(--c-gold)', glow: 'rgba(255,214,10,.26)', grad: 'linear-gradient(90deg, #ffd60a, #ff9f0a)',
     lead: 'Built the AI layer,', accent: 'then taught it.',
     line: 'Refactored the CSE 360 course system into MVC and built its RAG layer end to end. Now I help students build on top of it.',
     stats: [{ v: 'RAG', l: 'AI layer, end to end' }, { v: 'MVC', l: 'architecture refactor' }, { v: '1:1', l: 'office hours' }],
@@ -319,9 +327,9 @@ export const CHAPTERS = [
 
 export const EDUCATION = [
   { logo: asuLogo, school: 'Arizona State University', place: 'Tempe, Arizona', dates: 'Aug 2024 – Dec 2026',
-    degree: 'Master of Science', field: 'Computer Software Engineering', cgpa: '3.85', color: '#ffd60a', grad: GRAD.gold, glow: 'rgba(255,214,10,.22)' },
+    degree: 'Master of Science', field: 'Computer Software Engineering', cgpa: '3.85', color: 'var(--c-gold)', grad: GRAD.gold, glow: 'rgba(255,214,10,.22)' },
   { school: 'Pune University', place: 'Pune, Maharashtra', dates: 'Aug 2017 – May 2021',
-    degree: 'Bachelor of Engineering', field: 'Electronics and Telecommunications', cgpa: '3.01', color: '#64d2ff', grad: GRAD.sky, glow: 'rgba(100,210,255,.22)' },
+    degree: 'Bachelor of Engineering', field: 'Electronics and Telecommunications', cgpa: '3.01', color: 'var(--c-teal)', grad: GRAD.sky, glow: 'rgba(100,210,255,.22)' },
 ];
 
 // ── Martha ──
