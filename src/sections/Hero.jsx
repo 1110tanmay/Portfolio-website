@@ -1,6 +1,6 @@
 import { HERO, LINKS, NEWS, PORTRAIT } from '../content';
 import { useInView, useTick } from '../hooks';
-import { Odometer, TypeHeading } from '../components/Motion';
+import { Odometer, SplitReveal, TypeHeading } from '../components/Motion';
 import { YouTubeLogo } from '../components/icons';
 
 const AURAS = [
@@ -87,7 +87,7 @@ export default function Hero({ onAsk }) {
             ]}
           />
 
-          <p className="hero-sub" data-reveal="" style={{ '--d': '0.26s' }}>Full-stack, iOS and applied-AI engineer. I learned in healthcare, where privacy, uptime and accuracy aren't optional, and I bring that standard to every product.</p>
+          <SplitReveal className="hero-sub" delay={0.35}>Full-stack, iOS and applied-AI engineer. I learned in healthcare, where privacy, uptime and accuracy aren't optional, and I bring that standard to every product.</SplitReveal>
 
           <div className="hero-ctas" data-reveal="" style={{ '--d': '0.34s' }}>
             <a className="ghost" href={LINKS.resume} target="_blank" rel="noopener noreferrer">View Resume</a>

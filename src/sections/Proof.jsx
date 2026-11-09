@@ -1,6 +1,6 @@
 import { PILLARS, TILES } from '../content';
 import { useInView } from '../hooks';
-import { Odometer, TypeHeading } from '../components/Motion';
+import { Odometer, SplitReveal, TypeHeading } from '../components/Motion';
 import { Icon } from '../components/icons';
 
 const GLOW_SPOT = {
@@ -54,7 +54,7 @@ export function Proof({ onOpen }) {
     <section id="proof" className="wrap section overlap depth">
       <p className="eyebrow" data-reveal="">The proof</p>
       <TypeHeading className="h2" data-reveal="" style={{ marginBottom: 16, '--d': '0.08s' }} parts={[{ text: 'Results, not adjectives.' }]} />
-      <p className="lede" data-reveal="" style={{ fontSize: 19, color: 'var(--text-3)', '--d': '0.16s' }}>Tap any number for the story behind it.</p>
+      <SplitReveal className="lede" style={{ fontSize: 19, color: 'var(--text-3)' }} delay={0.15}>Tap any number for the story behind it.</SplitReveal>
       <div ref={ref} className="bento">
         {TILES.map((t, i) => <Tile key={t.id} tile={t} index={i} active={inView} onOpen={onOpen} />)}
       </div>
@@ -67,7 +67,7 @@ export function HowIWork() {
     <section id="why" className="wrap section depth">
       <p className="eyebrow" data-reveal="">How I work</p>
       <TypeHeading className="h2" data-reveal="" style={{ maxWidth: 980, '--d': '0.08s' }} parts={[{ text: 'Healthcare taught me ' }, { text: 'the hard version first.', className: 'muted' }]} />
-      <p className="lede" data-reveal="" style={{ '--d': '0.16s' }}>Patient data, compliance audits, clinicians who can't afford a wrong answer. Building there set my bar for everything else.</p>
+      <SplitReveal className="lede" delay={0.15}>Patient data, compliance audits, clinicians who can't afford a wrong answer. Building there set my bar for everything else.</SplitReveal>
       <div className="pillars">
         {PILLARS.map((p, i) => (
           <div key={p.title} className="card pillar" data-reveal="" style={{ '--d': `${0.1 + i * 0.1}s` }}>

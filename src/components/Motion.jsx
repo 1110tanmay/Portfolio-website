@@ -1,5 +1,41 @@
 import { useEffect, useState } from 'react';
+import { gsap } from 'gsap';
+import { SplitText } from 'gsap/SplitText';
 import { useInView, useReducedMotion } from '../hooks';
+
+gsap.registerPlugin(SplitText);
+
+// Oryzo-style text reveal: GSAP SplitText cuts the text into words (inside masked lines) or
+// characters (inside masked words), and they slide up into place once the element scrolls
+// into view. The split is reverted when done, so React's text nodes and screen readers see
+// the original text again. Children must be plain text.
+export function SplitReveal({ as = 'p', by = 'words', className = '', style, delay = 0, children, ...rest }) {
+  const Tag = as;
+  const reduce = useReducedMotion();
+  const [ref, inView] = useInView({ once: true, threshold: 0.35 });
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reduce || !inView) return undefined;
+    const chars = by === 'chars';
+    const ctx = gsap.context(() => {
+      const split = SplitText.create(el, chars ? { type: 'words,chars', mask: 'words' } : { type: 'lines,words', mask: 'lines' });
+      gsap.set(el, { visibility: 'visible' });
+      gsap.from(chars ? split.chars : split.words, {
+        yPercent: 115,
+        opacity: 0,
+        duration: chars ? 0.85 : 1.05,
+        ease: 'expo.out',
+        stagger: chars ? 0.022 : 0.03,
+        delay,
+        onComplete: () => split.revert(),
+      });
+    }, el);
+    return () => ctx.revert();
+  }, [ref, inView, reduce, by, delay]);
+
+  return <Tag ref={ref} className={`${reduce ? '' : 'split-pending '}${className}`} style={style} {...rest}>{children}</Tag>;
+}
 
 const DIGITS = '01234567890123456789'.split('');
 

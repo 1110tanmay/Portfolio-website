@@ -520,3 +520,6 @@ textarea.field { height: auto; min-height: 120px; padding: 14px 16px; resize: ve
   .cr-word { white-space: normal; font-size: 19vw; }
   .cr-story { bottom: 8vh; font-size: 19px; }
 }
+
+/* SplitReveal: hidden until GSAP splits it and slides the pieces in (it sets visibility inline). */
+.split-pending { visibility: hidden; }

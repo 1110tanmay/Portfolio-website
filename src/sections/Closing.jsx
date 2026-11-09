@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { EDUCATION, FORM, LINKS, NEWS } from '../content';
 import { useInView } from '../hooks';
-import { Odometer, TypeHeading } from '../components/Motion';
+import { Odometer, SplitReveal, TypeHeading } from '../components/Motion';
 import { GitHubLogo, Icon, LinkedInLogo, MailLogo, YouTubeLogo } from '../components/icons';
 
 export function Education() {
@@ -24,7 +24,7 @@ export function Education() {
             </div>
             <div style={{ position: 'relative' }}>
               <p style={{ margin: '0 0 6px', fontSize: 15, fontWeight: 600, color: e.color }}>{e.degree}</p>
-              <h3>{e.field}</h3>
+              <SplitReveal as="h3" by="chars" delay={0.2 + i * 0.12}>{e.field}</SplitReveal>
               <p style={{ margin: '8px 0 0', fontSize: 17, color: 'var(--text-2)' }}>{e.school} · {e.place}</p>
             </div>
             <div className="edu-cgpa">
@@ -57,7 +57,7 @@ export function News() {
           </span>
           <span className="body">
             <span className="kicker-sm" style={{ fontSize: 13, color: '#ff9f0a' }}>{tv.date} · {tv.topic}</span>
-            <span className="title">{tv.title}</span>
+            <SplitReveal as="span" className="title" delay={0.15}>{tv.title}</SplitReveal>
             <span style={{ fontSize: 17, lineHeight: 1.5, color: 'var(--text-2)' }}>{tv.note}</span>
             <span style={{ fontSize: 17, color: 'var(--link)', marginTop: 4 }}>Watch on YouTube ›</span>
           </span>
@@ -133,7 +133,7 @@ export function Contact() {
             style={{ margin: 0 }}
             parts={[{ text: "Let's build " }, { text: 'something together.', className: 'grad-text', style: { backgroundImage: 'linear-gradient(90deg, #2997ff, #bf5af2)' } }]}
           />
-          <p style={{ margin: 0, fontSize: 19, lineHeight: 1.5, color: 'var(--text-2)', maxWidth: 520 }}>Open to full-time Software Engineering and AI roles from December 2026. Worst case, we exchange a few good emails.</p>
+          <SplitReveal style={{ margin: 0, fontSize: 19, lineHeight: 1.5, color: 'var(--text-2)', maxWidth: 520 }} delay={0.1}>Open to full-time Software Engineering and AI roles from December 2026. Worst case, we exchange a few good emails.</SplitReveal>
           <nav aria-label="Profiles" style={{ display: 'flex', flexDirection: 'column', marginTop: 8, borderTop: '1px solid rgba(255,255,255,.1)' }}>
             {PROFILES.map((p) => (
               <a key={p.label} className="profile-row" href={p.href} {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>

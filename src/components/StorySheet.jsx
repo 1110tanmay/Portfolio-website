@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { GRAD, LINKS, NEWS } from '../content';
-import { Odometer } from './Motion';
+import { Odometer, SplitReveal } from './Motion';
 import { DeviceStage, Slideshow } from './Visuals';
 import { GitHubLogo, Icon, YouTubeLogo } from './icons';
 
@@ -45,8 +45,8 @@ function SheetBody({ sheet: s, onClose, onAsk }) {
           ? <img src={s.logo} alt={s.org} className="logo lg" style={{ alignSelf: 'flex-start', marginBottom: 6 }} />
           : <span className="role-pill" style={{ marginBottom: 6, fontSize: 14 }}><span className="dot" style={{ background: s.color, width: 8, height: 8 }} /><b>{s.org}</b></span>}
         <p className="chapter-kicker" style={{ color: s.color }}>{s.kicker}</p>
-        <h2 id="sheet-title">{s.title}</h2>
-        <p className="sheet-sub">{s.subtitle}</p>
+        <SplitReveal as="h2" by="chars" id="sheet-title" delay={0.12}>{s.title}</SplitReveal>
+        <SplitReveal className="sheet-sub" delay={0.3}>{s.subtitle}</SplitReveal>
       </div>
 
       {s.slides && <div className="sheet-pad" style={{ paddingTop: 32 }}><Slideshow images={s.slides} wide /></div>}
