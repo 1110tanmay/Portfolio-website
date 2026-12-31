@@ -15,7 +15,7 @@ There is no test suite and no TypeScript. `README.md` is the untouched Vite temp
 
 A single-page portfolio in **plain HTML, CSS and JavaScript**: beige handmade paper, dark green and an animated cat called Martha. Don't port it to React, redesign it or rewrite the copy unless asked. The scripts depend on running once, in order, on a page that already exists.
 
-- **`index.html`**: the whole page and nearly all of its copy. Order: first screen → Clinavis (`#work`) → timeline (`.trail`, one `.stop` per project) → `#how` → `#inside` (system diagrams) → `#education` → `#news` → `#contact`.
+- **`index.html`**: the whole page and nearly all of its copy. Order: first screen → Clinavis (`#work`) → timeline (`.trail`, one `.stop` per project) → `#how` → `#inside` (system diagrams) → `#skills` → `#education` → `#news` → `#contact`.
 - **Script order matters**, without `type="module"`: `martha.js`, `app.js`, `story.js`.
   - `public/site/martha.js`: defines the global `Martha`: drawing, moods, petting, speech bubble and walking gaits.
   - `public/site/app.js`: the moving code on the first screen, the chat, and the contact letter with its handwriting and pen.
@@ -30,7 +30,9 @@ A single-page portfolio in **plain HTML, CSS and JavaScript**: beige handmade pa
 
 ## Facts
 
-Facts must come from the resume or the user: never invent any. Each fact can live in up to three places, so change all of them: `index.html` (including the meta tags), `QA` in `app.js`, and `PROMPT` in `api/martha.js`. The user confirmed 3.9 as the final ASU CGPA; the old site's 3.85 is out of date.
+Facts must come from the resume or the user: never invent any. Each fact can live in up to four places, so change all of them: `index.html` (including the meta tags), `QA` in `app.js`, `PROMPT` in `api/martha.js`, and the text inside `public/site/og.jpg`, which is a 1200×630 screenshot of the first screen. Until launch, the old site on `main` needs the same change in `src/`.
+
+Confirmed by the user on December 31, 2026: 3.9 CGPA, 3.8 years of experience, start date January 11, 2027, 20+ Atlas contributors, and "Software Developer (Contract)" for the 2025 ASU role. For CSE 360 he did the MVC redesign and designed the AI system *with the professor*: don't say he built it alone. After January 11, 2027 the start date needs rewording.
 
 **Local AI agents** is left out until the user sends the details. Then add:
 1. A timeline stop at the comment in `index.html`, copying the Elder Abuse Atlas stop, with `id="agents"`. Update the starting text in `.when`, which shows the first stop.

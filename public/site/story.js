@@ -76,10 +76,10 @@ const walk = () => {
   when.classList.remove('swap'); void when.offsetWidth; when.classList.add('swap');
   dispatchEvent(new CustomEvent('stop', { detail: s.id }));
 };
-// Now: swap between what a doctor and a patient see. Turns by itself until someone chooses.
+// Now: swap between what a doctor, a nurse and a patient see. Turns by itself until someone chooses.
 const tabs = [...now.querySelectorAll('.tabs button')], cards = [...now.querySelectorAll('.cards img')];
 const view = v => { tabs.forEach((t, i) => t.setAttribute('aria-pressed', i === v)); cards.forEach((c, i) => c.classList.toggle('on', i === v)); };
-let turn = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : setInterval(() => view(tabs[0].getAttribute('aria-pressed') === 'true' ? 1 : 0), 5000);
+let turn = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : setInterval(() => view((tabs.findIndex(t => t.getAttribute('aria-pressed') === 'true') + 1) % tabs.length), 5000);
 tabs.forEach((t, i) => t.onclick = () => { clearInterval(turn); view(i); });
 addEventListener('scroll', () => {
   const now = performance.now(), d = scrollY - lastY;

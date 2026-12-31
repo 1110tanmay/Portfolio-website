@@ -221,3 +221,14 @@
 /* The spam trap takes no space: .slip>* would otherwise put it back in the layout */
 .slip .trap{position:absolute}
 .err{margin-top:14px;font-size:16px;font-weight:600;color:#8c3216}
+
+/* Key numbers under a project, and the award list beside the Zocdoc quote */
+.nums{display:flex;flex-wrap:wrap;gap:8px 28px}.now .nums{margin-top:22px;font-size:18px}
+.nums b{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.word .awards{margin:0;padding-top:18px;border-top:1.5px solid #3b5f4f;font-size:16px;line-height:1.5}.awards b{display:block;font-weight:600}
+.skills article{padding-block:18px}
+/* The quote card grows with its award list */
+.stop .word{aspect-ratio:auto}
+/* Three readers: where space is tight the tabs show only "Doctor", "Nurse" and "Patient". Screen readers still get the full label. */
+.tabs i{font-style:normal}
+@media(max-width:620px),(min-width:1001px) and (max-width:1240px){.tabs button{display:inline-block}.tabs button::first-letter{text-transform:uppercase}.tabs i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
