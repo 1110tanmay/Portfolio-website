@@ -68,7 +68,7 @@ export default function Hero({ onAsk }) {
         <div className="hero-copy">
           <div className="avail" data-reveal="">
             <span className="pulse" style={{ background: '#30d158', color: 'var(--c-green)' }} aria-hidden="true" />
-            <strong>Available December 2026</strong>
+            <strong>Available January 11, 2027</strong>
             <span aria-hidden="true" style={{ color: 'var(--text-4)' }}>·</span>
             <span>OPT, STEM extension eligible</span>
           </div>

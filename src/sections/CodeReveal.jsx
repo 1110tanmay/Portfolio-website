@@ -23,11 +23,11 @@ const CODE = [
 ];
 
 const STORY = [
-  ['3.9 years', ' of turning messy problems into software people rely on: '],
+  ['3.8 years', ' of turning messy problems into software people rely on: '],
   ['calendar sync for 30+ practice-management systems', ' at Zocdoc, '],
-  ['a health app that runs entirely on a wrist', ', '],
+  ['a health app for iPhone and Apple Watch', ', '],
   ["an AI that knows who's reading", ', and '],
-  ['a forensic research platform', ' built with a team of 15+. '],
+  ['a forensic research platform', ' built with a team of 20+. '],
   ['All of it built to be trusted.', ''],
 ];
 

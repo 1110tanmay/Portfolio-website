@@ -77,10 +77,10 @@ export const GRAD = {
 export const HERO = {
   roles: ['Software Engineer', 'AI Engineer', 'Full-Stack Engineer', 'iOS Engineer'],
   glance: [
-    { v: '3.9', unit: 'yrs', l: 'Professional experience', sub: 'Zocdoc, ASU research, NIJ-funded platform' },
+    { v: '3.8', unit: 'yrs', l: 'Professional experience', sub: 'Zocdoc, ASU research, NIJ-funded platform' },
     { v: 'SWE + AI', l: 'Engineer', sub: 'Full-stack · iOS/watchOS · RAG & LLMs' },
-    { v: '3.85', l: 'MS CGPA', sub: 'Computer Software Engineering, ASU' },
-    { v: 'Dec 2026', l: 'Available full-time', sub: 'OPT, STEM extension eligible' },
+    { v: '3.9', l: 'MS CGPA', sub: 'Computer Software Engineering, ASU' },
+    { v: 'Jan 2027', l: 'Available full-time', sub: 'From January 11 · OPT, STEM extension eligible' },
   ],
 };
 
@@ -112,7 +112,7 @@ export const TILES = [
     label: '3 years at Zocdoc. Open the Zocdoc story' },
   { id: 'temp', sheet: 'wearable', value: '±0.2°C', grad: GRAD.orange, glow: 'rgba(255,159,10,.42)',
     org: { logo: asuLogo, alt: 'Arizona State University', sub: 'Research' },
-    caption: 'Core body temperature, estimated entirely on a watch.',
+    caption: 'Core body temperature, estimated by an iPhone and Apple Watch app.',
     label: 'Plus or minus 0.2 degrees Celsius. Open the Smart Heat Tracker story' },
   { id: 'clinavis', sheet: 'clinavis', value: '99.99%', grad: GRAD.violet, glow: 'rgba(191,90,242,.44)',
     chip: { icon: 'spark', label: 'Clinavis', color: 'var(--c-violet)' },
@@ -126,14 +126,14 @@ export const TILES = [
     org: { logo: asuLogo, alt: 'Arizona State University', sub: 'Apple Watch' },
     caption: 'Watch-to-phone sync reliability, under 200 ms.',
     label: '99.9 percent sync reliability. Open the Smart Heat Tracker story' },
-  { id: 'atlas', size: 'wide', sheet: 'atlas', value: '15+', grad: GRAD.green, glow: 'rgba(48,209,88,.36)',
+  { id: 'atlas', size: 'wide', sheet: 'atlas', value: '20+', grad: GRAD.green, glow: 'rgba(48,209,88,.36)',
     chip: { icon: 'globe', label: 'Elder Abuse Atlas · NIJ-funded', color: 'var(--c-green)' }, pill: { text: 'Now', color: 'var(--c-green)' },
     caption: 'Contributors on a forensic research platform, where I ship today.',
-    label: '15 plus contributors. Open the Elder Abuse Atlas story' },
-  { id: 'gpa', size: 'wide', href: '#education', value: '3.85', grad: GRAD.white, glow: 'rgba(255,214,10,.2)',
+    label: '20 plus contributors. Open the Elder Abuse Atlas story' },
+  { id: 'gpa', size: 'wide', href: '#education', value: '3.9', grad: GRAD.white, glow: 'rgba(255,214,10,.2)',
     org: { logo: asuLogo, alt: 'Arizona State University' }, pill: { text: 'MS · Dec 2026' },
     caption: 'MS Computer Software Engineering CGPA, while working as a CSE 360 Instructional Aide.',
-    label: '3.85 CGPA. Jump to education' },
+    label: '3.9 CGPA. Jump to education' },
 ];
 
 export const PILLARS = [
@@ -184,9 +184,9 @@ export const SHEETS = {
   zocdoc: {
     color: 'var(--c-blue)', glow: 'rgba(41,151,255,.32)', grad: GRAD.blue,
     logo: zocdocLogo, org: 'Zocdoc',
-    kicker: 'Integration Engineering · Senior Integration Support Specialist · 2021–2024',
+    kicker: 'Senior Integration Support Specialist · Integration Team · 2021–2024',
     title: 'Zocdoc',
-    subtitle: 'Integration engineering for a healthcare marketplace: API tooling, SQL pipelines over PHI and real-time calendar sync across 50+ integrations.',
+    subtitle: 'Integrations for a healthcare marketplace: API tooling, SQL pipelines over PHI and real-time calendar sync across 50+ integrations.',
     stats: [{ v: '5h → 30m', l: 'report pipeline runtime' }, { v: '99%', l: 'calendar-sync uptime' }, { v: '60%', l: 'better extraction accuracy' }],
     bullets: [
       'Designed synchronizer logic for 30+ practice-management system integrations, holding 99% uptime on real-time calendar sync.',
@@ -204,13 +204,14 @@ export const SHEETS = {
   wearable: {
     color: 'var(--c-orange)', glow: 'rgba(255,159,10,.3)', grad: GRAD.orange,
     logo: asuLogo, org: 'Arizona State University',
-    kicker: 'Software Engineer (Contract) · Jan – Sep 2025',
+    kicker: 'Software Developer (Contract) · Jan – Sep 2025',
     title: 'Smart Heat Tracker',
     subtitle: 'An iPhone + Apple Watch app that estimates core body temperature from live heart rate, entirely on-device.',
     device: true,
     stats: [{ v: '±0.2°C', l: 'temperature accuracy' }, { v: '99.9%', l: 'sync reliability' }, { v: '<200 ms', l: 'sync latency' }],
     bullets: [
-      'Led full-stack development in Swift, implementing the ECTemp algorithm (with a Kalman filter) on live heart-rate data.',
+      'Led full-stack development in Swift alongside PhD researchers, implementing the ECTemp algorithm (with a Kalman filter) on live heart-rate data.',
+      'Built alerts that warn you when your body temperature leaves the safe range.',
       'Architected a privacy-first pipeline with HealthKit, SwiftUI and SQLite: 5+ metrics per second, de-identified and kept on the device, no cloud.',
       'Engineered an offline-first watchOS app that hands finished workouts to the iPhone over WatchConnectivity.',
       'Built CSV export of de-identified data for IRB-approved studies, and took the app through TestFlight and App Store review.',
@@ -254,16 +255,18 @@ export const SHEETS = {
     org: 'Elder Abuse Atlas · NIJ-funded',
     kicker: 'Software Developer · Aug 2026 – now · ASU Capstone',
     title: 'Elder Abuse Atlas',
-    subtitle: 'An NIJ-funded forensic research platform, built by a team of 15+.',
+    subtitle: 'An NIJ-funded forensic research platform, built by a team of 20+.',
     slides: ATLAS_SHOTS,
-    stats: [{ v: '15+', l: 'contributors' }, { v: '2', l: 'build flavors under E2E tests' }, { v: '3D', l: 'skeletal-model viewer' }],
+    stats: [{ v: '20+', l: 'contributors' }, { v: '100+', l: 'automated tests' }, { v: '3D', l: 'skeletal-model viewer' }],
     bullets: [
+      'Wrote a Python anomaly detection script, and 100+ automated tests for the platform.',
+      'Built advanced bookmarks, note tagging and version tracking.',
       'Ship through a task → user story → sprint branching flow with PR review on a Spring GraphQL + MongoDB backend.',
       'Enforced notebook-entry validation across the stack: one rule set in Java Spring Boot and a shared TypeScript validator, backed by JUnit.',
       'Built a notes-to-3D-viewer deep link in Vue 3 and Three.js that opens an annotation at its saved location.',
       'Expanded Playwright coverage for a Bayesian diagnosis tool across two build flavors.',
     ],
-    stack: ['Java', 'Spring GraphQL', 'MongoDB', 'TypeScript', 'Vue 3', 'Three.js', 'Playwright', 'Docker Compose'],
+    stack: ['Java', 'Python', 'Spring GraphQL', 'MongoDB', 'TypeScript', 'Vue 3', 'Three.js', 'Playwright', 'Docker Compose'],
     links: [{ label: 'Try the Bone Atlas beta ›', href: LINKS.atlasBeta }],
     ask: 'Ask Martha about the Atlas',
   },
@@ -272,12 +275,12 @@ export const SHEETS = {
     logo: asuLogo, org: 'Arizona State University',
     kicker: 'Instructional Aide · CSE 360 · Aug 2026 – now',
     title: 'Instructional Aide, CSE 360',
-    subtitle: 'I rebuilt the course system’s architecture and its AI layer, then help students build on top of it.',
-    stats: [{ v: 'RAG', l: 'AI layer, end to end' }, { v: 'MVC', l: 'architecture refactor' }, { v: '1:1', l: 'debugging office hours' }],
+    subtitle: 'I redesigned the course system’s architecture and designed its AI system with the professor. About 300 students build on it.',
+    stats: [{ v: '~300', l: 'students build on it' }, { v: 'MVC', l: 'architecture redesign' }, { v: '1:1', l: 'debugging office hours' }],
     bullets: [
-      'Refactored the existing codebase into an MVC architecture.',
-      'Independently built the AI layer end to end: RAG-based retrieval and LLM generation with Groq and Llama.',
-      'Integrated it with Java services and relational and vector databases.',
+      'Redesigned the existing codebase into an MVC architecture.',
+      'Designed the AI system with the professor: RAG-based retrieval and LLM generation with Groq and Llama.',
+      'The system connects Java services with relational and vector databases.',
       'Run office hours with 1:1 debugging across frontend AI, backend AI and the shared central repository.',
     ],
     stack: ['Java', 'RAG', 'Groq', 'Llama', 'MVC', 'Vector DB'],
@@ -288,17 +291,17 @@ export const SHEETS = {
 
 // ── Journey ──
 export const CHAPTERS = [
-  { key: 'zocdoc', label: '2021–24 · Zocdoc', role: 'Integration Engineering · Senior Integration Support Specialist', org: 'Zocdoc', logo: zocdocLogo,
+  { key: 'zocdoc', label: '2021–24 · Zocdoc', role: 'Senior Integration Support Specialist · Integration Team', org: 'Zocdoc', logo: zocdocLogo,
     kicker: 'Chapter 01 · 2021–2024', color: 'var(--c-blue)', glow: 'rgba(41,151,255,.34)', grad: 'linear-gradient(90deg, #2997ff, #5ac8fa)',
     lead: 'Kept healthcare data', accent: 'in sync.',
-    line: 'Three years in Integration Engineering: sync logic for 30+ practice-management systems, SQL pipelines over PHI and API tooling that validated 50+ integrations.',
+    line: 'Three years on the Integration Team: sync logic for 30+ practice-management systems, SQL pipelines over PHI and API tooling that validated 50+ integrations.',
     stats: [{ v: '30+', l: 'PMS sync integrations' }, { v: '99%', l: 'calendar-sync uptime' }, { v: '5h → 30m', l: 'pipeline runtime' }],
     visual: 'awards',
     actions: [{ label: 'Read more', sheet: 'zocdoc' }] },
-  { key: 'wearable', label: '2025 · Wearable research', role: 'Software Engineer (Contract)', org: 'Arizona State University', logo: asuLogo,
+  { key: 'wearable', label: '2025 · Wearable research', role: 'Software Developer (Contract)', org: 'Arizona State University', logo: asuLogo,
     kicker: 'Chapter 02 · Jan – Sep 2025', color: 'var(--c-orange)', glow: 'rgba(255,159,10,.34)', grad: 'linear-gradient(90deg, #ff9f0a, #ff453a)',
-    lead: 'Put a whole pipeline', accent: 'on a wrist.',
-    line: 'Led Smart Heat Tracker, an iPhone + Apple Watch app that estimates core body temperature from live heart rate, with every byte of health data kept on the device.',
+    lead: 'Put a whole pipeline', accent: 'on wrist and phone.',
+    line: 'Led Smart Heat Tracker, an iPhone + Apple Watch app that estimates core body temperature from live heart rate and alerts you outside the safe range, with every byte of health data kept on the device.',
     stats: [{ v: '±0.2°C', l: 'temperature accuracy' }, { v: '99.9%', l: 'sync reliability' }, { v: '<200 ms', l: 'latency' }],
     visual: 'device',
     actions: [{ label: 'Read more', sheet: 'wearable' }, { label: 'GitHub ›', href: LINKS.smartheatRepo }] },
@@ -311,23 +314,23 @@ export const CHAPTERS = [
     actions: [{ label: 'Read more', sheet: 'clinavis' }, { label: 'GitHub ›', href: LINKS.clinavisRepo }] },
   { key: 'atlas', label: 'Now · Elder Abuse Atlas', role: 'Software Developer · NIJ-funded', org: 'Elder Abuse Atlas', logo: asuLogo, logoAlt: 'Arizona State University',
     kicker: 'Chapter 04 · Aug 2026 – now', color: 'var(--c-green)', glow: 'rgba(48,209,88,.3)', grad: 'linear-gradient(90deg, #64d2ff, #30d158)',
-    lead: 'Shipping with', accent: 'teams of 15+.',
-    line: 'An NIJ-funded forensic research platform: Java and TypeScript validation, a 3D skeletal viewer and end-to-end tests, shipped through real PR review.',
-    stats: [{ v: '15+', l: 'contributors' }, { v: '3D', l: 'skeletal-model viewer' }, { v: '2', l: 'build flavors under E2E' }],
+    lead: 'Shipping with', accent: 'teams of 20+.',
+    line: 'An NIJ-funded forensic research platform: a Python anomaly detection script, note tagging and version tracking, a 3D skeletal viewer and 100+ automated tests, shipped through real PR review.',
+    stats: [{ v: '20+', l: 'contributors' }, { v: '3D', l: 'skeletal-model viewer' }, { v: '100+', l: 'automated tests' }],
     visual: 'slides', slides: ATLAS_SHOTS,
     actions: [{ label: 'Read more', sheet: 'atlas' }, { label: 'Try the beta ›', href: LINKS.atlasBeta }] },
   { key: 'ta', label: 'Now · Instructional Aide', role: 'Instructional Aide, CSE 360', org: 'Arizona State University', logo: asuLogo,
     kicker: 'Chapter 05 · Aug 2026 – now', color: 'var(--c-gold)', glow: 'rgba(255,214,10,.26)', grad: 'linear-gradient(90deg, #ffd60a, #ff9f0a)',
-    lead: 'Built the AI layer,', accent: 'then taught it.',
-    line: 'Refactored the CSE 360 course system into MVC and built its RAG layer end to end. Now I help students build on top of it.',
-    stats: [{ v: 'RAG', l: 'AI layer, end to end' }, { v: 'MVC', l: 'architecture refactor' }, { v: '1:1', l: 'office hours' }],
+    lead: 'Redesigned a system', accent: '300 students build on.',
+    line: 'Redesigned the CSE 360 course system into MVC and designed its AI system with the professor. About 300 students build on it.',
+    stats: [{ v: '~300', l: 'students build on it' }, { v: 'MVC', l: 'architecture redesign' }, { v: '1:1', l: 'office hours' }],
     visual: 'icon', icon: 'cap', caption: 'Java · Groq · Llama · relational + vector databases',
     actions: [{ label: 'Read more', sheet: 'ta' }] },
 ];
 
 export const EDUCATION = [
   { logo: asuLogo, school: 'Arizona State University', place: 'Tempe, Arizona', dates: 'Aug 2024 – Dec 2026',
-    degree: 'Master of Science', field: 'Computer Software Engineering', cgpa: '3.85', color: 'var(--c-gold)', grad: GRAD.gold, glow: 'rgba(255,214,10,.22)' },
+    degree: 'Master of Science', field: 'Computer Software Engineering', cgpa: '3.9', color: 'var(--c-gold)', grad: GRAD.gold, glow: 'rgba(255,214,10,.22)' },
   { school: 'Pune University', place: 'Pune, Maharashtra', dates: 'Aug 2017 – May 2021',
     degree: 'Bachelor of Engineering', field: 'Electronics and Telecommunications', cgpa: '3.01', color: 'var(--c-teal)', grad: GRAD.sky, glow: 'rgba(100,210,255,.22)' },
 ];
@@ -383,7 +386,7 @@ RULES:
 - Salary: "above my clearance level", best discussed with him directly. Off-topic: redirect with wit.
 
 FACTS:
-Software and AI engineer: full-stack, iOS/watchOS, applied AI (RAG, LLMs). About 3.9 years of professional experience in total (almost 4): 3 years at Zocdoc (2021-2024), 9 months of ASU research (2025), and his current roles since August 2026. Learned the hard version in healthcare (privacy, uptime, accuracy) but open to any domain. Available full-time December 2026 on OPT, STEM-extension eligible. Wants SWE or AI engineering roles with ownership, strong engineering practice and thoughtful system design; likes backend systems, data platforms, distributed services and the occasional impossible bug.
+Software and AI engineer: full-stack, iOS/watchOS, applied AI (RAG, LLMs). About 3.8 years of professional experience in total: 3 years at Zocdoc (2021-2024), 9 months of ASU research (2025), and his current roles since August 2026. Learned the hard version in healthcare (privacy, uptime, accuracy) but open to any domain. Available full-time from January 11, 2027 on OPT, STEM-extension eligible. Wants SWE or AI engineering roles with ownership, strong engineering practice and thoughtful system design; likes backend systems, data platforms, distributed services and the occasional impossible bug.
 Weakness: spends extra time understanding why something works (reads source and architecture docs first); upside is deep debugging and clean design; working on balancing curiosity with pragmatism. Treats side projects like full products. Once spent three days on a timezone bug. Hobbies: tennis, chess, hiking.
 ${chapters}
 Education: ${edu}.
