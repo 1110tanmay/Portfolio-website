@@ -16,10 +16,11 @@ There is no test suite and no TypeScript. `README.md` is the untouched Vite temp
 A single-page portfolio in **plain HTML, CSS and JavaScript**: beige handmade paper, dark green and an animated cat called Martha. Don't port it to React, redesign it or rewrite the copy unless asked. The scripts depend on running once, in order, on a page that already exists.
 
 - **`index.html`**: the whole page and nearly all of its copy. Order: first screen → Clinavis (`#work`) → timeline (`.trail`, one `.stop` per project) → `#how` → `#inside` (system diagrams) → `#skills` → `#education` → `#news` → `#contact`.
-- **Script order matters**, without `type="module"`: `martha.js`, `app.js`, `story.js`.
+- **Script order matters**, without `type="module"`: `martha.js`, `app.js`, `story.js`, `shots.js`.
   - `public/site/martha.js`: defines the global `Martha`: drawing, moods, petting, speech bubble and walking gaits.
   - `public/site/app.js`: the moving code on the first screen, the chat, and the contact letter with its handwriting and pen.
-  - `public/site/story.js`: the timeline, Martha's position and speed (`RUN` and `WALK` set how fast someone must scroll before she runs), the Clinavis tabs, the code panel and the system diagrams.
+  - `public/site/story.js`: the timeline, Martha's position and speed (`RUN` and `WALK` set how fast someone must scroll before she runs), the code panel and the system diagrams.
+  - `public/site/shots.js`: every screenshot slideshow, the Clinavis reader tabs and the enlarged view. A frame is `[data-ms]`; to add a screenshot, add an `<img>` to its `[data-track]`. `data-r` ties a Clinavis image to a tab, and `data-full` gives a different image for the enlarged view.
   - They talk through window events: `story.js` fires `stop` (its `detail` is a key of `QA`, or null) and `rest`, and `app.js` uses them to choose and show Martha's question.
 - **Styles**: `base.css` (colour variables, first screen, chat), `story.css` (every other section), `martha.css`. `.slip>*` in `story.css` sets `position:relative` on every child of the letter, so an absolutely positioned child needs a `.slip .x` rule.
 - **`api/martha.js`**: Vercel server function that sends typed questions to Groq.
