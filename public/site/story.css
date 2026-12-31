@@ -255,3 +255,4 @@
 .big button{position:absolute;width:48px;height:48px;border:0;border-radius:12px;background:#17392b;font-size:26px;line-height:1}.big button:hover{background:#214737}.big :focus-visible{outline-color:#f3ecdd}
 .big .shut{top:10px;right:10px;font-size:18px}.big .prev,.big .next{top:calc(50% - 24px)}.big .prev{left:10px}.big .next{right:10px}.big.one .prev,.big.one .next{display:none}
 @media(max-width:820px){.big .prev,.big .next{top:auto;bottom:16px}.big p{padding-inline:44px}}
+.plan{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:17px;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}

@@ -34,10 +34,10 @@ const QA={
  heat:['How does a watch know my temperature?',"It doesn't measure it. It estimates it from your live heart rate, then smooths out the noisy readings, and alerts you if you leave the safe range. The clever part has a name, a Kalman filter, but you needn't bring that up at dinner."],
  atlas:['What did he do on Elder Abuse Atlas?',"He linked the research notes to the 3D viewer, so a note opens at the exact spot on the bone. He also built bookmarks, tagging and version tracking for notes, a Python script that detects anomalies, and 100+ automated tests."],
  zocdoc:['Why was calendar sync hard?',"Every clinic runs its own system, and he had 30+ of them to keep in step in real time. He wrote the sync logic, held it at 99% uptime, and traced why appointments were failing. I would have taken a nap."],
- how:["What's he like to work with?","A colleague at Zocdoc wrote that his collaboration helped cut appointment failures and downtime for many clients. He won the N'Sync MVP award twice. I get tuna."],
+ how:["What's he like to work with?","A colleague at Zocdoc wrote that his collaboration helped cut appointment failures and downtime for many clients. He won the N'Sync MVP award twice. He also once spent three days on a single timezone bug. I nap in all of them."],
  news:["How did Clinavis start?","In a hospital bed. Tanmay was a patient for almost four months, and saw how much gets lost between a chart and the person it describes. Clinavis is his answer to that."],
  inside:["Why does Clinavis check itself?","Because first drafts miss things. It critiques its own answer, and if the wrong parts of the note came back, it goes and looks again. I approve. I also check the same cupboard twice."],
- role:['What role does he want?',"Full-time software or AI engineering, in any field, and he can start on January 11, 2027. He's OPT and STEM extension eligible. Write to tshelar@asu.edu."]};
+ role:['What role does he want?',"Full-time software or AI engineering, in any field, and he can start on January 11, 2027. He's OPT and STEM extension eligible. Write to tshelar@asu.edu or call 602-796-9188."]};
 Martha.mount($('#orb'));
 const chat=$('#chat'),log=$('#log');
 const add=(t,c)=>{const e=document.createElement(c==='ask'?'button':'div');e.className=c;e.textContent=t;log.append(e);return e};

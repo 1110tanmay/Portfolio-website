@@ -17,6 +17,9 @@ big.querySelector('.prev').onclick = () => put(at - 1); big.querySelector('.next
 big.querySelector('.shut').onclick = () => big.close(); big.onclick = e => e.target === big && big.close();
 big.onkeydown = e => { if (e.key === 'ArrowLeft') put(at - 1); if (e.key === 'ArrowRight') put(at + 1); };
 
+// The architecture diagrams in "Look inside" are plain links that open here
+document.querySelectorAll('a.plan').forEach(a => a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); enlarge([{ src: a.href, alt: a.dataset.alt, dataset: {} }], 0); });
+
 document.querySelectorAll('[data-ms]').forEach(box => {
   const tracks = [...box.querySelectorAll('[data-track]')].map(t => [...t.children]), imgs = [...box.querySelectorAll('[data-track] img')];
   const count = Math.max(...tracks.map(t => t.length)), even = tracks.every(t => t.length === count);

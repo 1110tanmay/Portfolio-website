@@ -20,7 +20,7 @@ A single-page portfolio in **plain HTML, CSS and JavaScript**: beige handmade pa
   - `public/site/martha.js`: defines the global `Martha`: drawing, moods, petting, speech bubble and walking gaits.
   - `public/site/app.js`: the moving code on the first screen, the chat, and the contact letter with its handwriting and pen.
   - `public/site/story.js`: the timeline, Martha's position and speed (`RUN` and `WALK` set how fast someone must scroll before she runs), the code panel and the system diagrams.
-  - `public/site/shots.js`: every screenshot slideshow, the Clinavis reader tabs and the enlarged view. A frame is `[data-ms]`; to add a screenshot, add an `<img>` to its `[data-track]`. `data-r` ties a Clinavis image to a tab, and `data-full` gives a different image for the enlarged view.
+  - `public/site/shots.js`: every screenshot slideshow, the Clinavis reader tabs and the enlarged view. A frame is `[data-ms]`; to add a screenshot, add an `<img>` to its `[data-track]`. `data-r` ties a Clinavis image to a tab, and `data-full` gives a different image for the enlarged view. An `a.plan` link (the architecture diagrams in `#inside`) opens in the same view.
   - They talk through window events: `story.js` fires `stop` (its `detail` is a key of `QA`, or null) and `rest`, and `app.js` uses them to choose and show Martha's question.
 - **Styles**: `base.css` (colour variables, first screen, chat), `story.css` (every other section), `martha.css`. `.slip>*` in `story.css` sets `position:relative` on every child of the letter, so an absolutely positioned child needs a `.slip .x` rule.
 - **`api/martha.js`**: Vercel server function that sends typed questions to Groq.
