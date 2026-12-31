@@ -37,7 +37,7 @@ const QA={
  how:["What's he like to work with?","A colleague at Zocdoc wrote that his collaboration helped cut appointment failures and downtime for many clients. He won the N'Sync MVP award twice. I get tuna."],
  news:["How did Clinavis start?","In a hospital bed. Tanmay was a patient for almost four months, and saw how much gets lost between a chart and the person it describes. Clinavis is his answer to that."],
  inside:["Why does Clinavis check itself?","Because first drafts miss things. It critiques its own answer, and if the wrong parts of the note came back, it goes and looks again. I approve. I also check the same cupboard twice."],
- role:['What role does he want?',"Full-time software or AI engineering, and he can start on January 11, 2027. He's OPT and STEM extension eligible. Write to tshelar@asu.edu."]};
+ role:['What role does he want?',"Full-time software or AI engineering, in any field, and he can start on January 11, 2027. He's OPT and STEM extension eligible. Write to tshelar@asu.edu."]};
 Martha.mount($('#orb'));
 const chat=$('#chat'),log=$('#log');
 const add=(t,c)=>{const e=document.createElement(c==='ask'?'button':'div');e.className=c;e.textContent=t;log.append(e);return e};
