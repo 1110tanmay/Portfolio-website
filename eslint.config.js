@@ -5,7 +5,8 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', '.venv']),
+  // public/site is finished, compact code whose scripts share globals (Martha), so it isn't linted.
+  globalIgnores(['dist', '.venv', 'public/site']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
@@ -25,5 +26,11 @@ export default defineConfig([
     rules: {
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
     },
+  },
+  {
+    // Vercel server functions
+    files: ['api/**/*.js'],
+    languageOptions: { globals: globals.node },
+    rules: { 'no-empty': ['error', { allowEmptyCatch: true }] },
   },
 ])

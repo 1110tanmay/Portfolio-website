@@ -1,31 +1,107 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/logo.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
-    <!-- Apply the theme before first paint (saved choice, else the OS setting) so there's no flash. -->
-    <script>
-      (function () {
-        var t = 'dark';
-        try {
-          var s = localStorage.getItem('theme');
-          t = s === 'light' || s === 'dark' ? s : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-        } catch (e) {}
-        document.documentElement.setAttribute('data-theme', t);
-      })();
-    </script>
-    <title>Tanmay Shelar · Software & AI Engineer</title>
-    <meta name="description" content="Full-stack, iOS and applied-AI engineer. Three years of production healthcare data at Zocdoc, now building privacy-first and AI systems at ASU. Available December 2026." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://tanmayshelar.vercel.app/" />
-    <meta property="og:title" content="Tanmay Shelar · Software built to be trusted" />
-    <meta property="og:description" content="Full-stack, iOS and applied-AI engineer. Zocdoc, Smart Heat Tracker, Clinavis and the NIJ-funded Elder Abuse Atlas. Available December 2026." />
-    <meta name="twitter:card" content="summary" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tanmay Shelar, software and AI engineer</title>
+<meta name="description" content="I'm Tanmay, a software and AI engineer, mostly in health tech. I'm building Clinavis, an AI that turns one medical note into a summary for whoever reads it. Available now.">
+<meta name="theme-color" content="#ece3d2">
+<link rel="icon" type="image/png" href="/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tanmayshelar.vercel.app/">
+<meta property="og:title" content="Tanmay Shelar: I like solving problems with software">
+<meta property="og:description" content="Software and AI engineer, mostly in health tech. Now building Clinavis.">
+<meta property="og:image" content="https://tanmayshelar.vercel.app/site/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Cedarville+Cursive&display=swap">
+<link rel="stylesheet" href="/site/base.css">
+<link rel="stylesheet" href="/site/story.css">
+<link rel="stylesheet" href="/site/martha.css">
+</head>
+<body>
+<nav class="w" aria-label="Main"><a href="#top">Tanmay Shelar</a><div><a href="#work">Work</a><a href="#how">How I work</a><a href="#contact">Contact</a></div></nav>
+<main id="top">
+ <div class="w hero">
+  <div>
+   <h1>I like solving problems with software.</h1>
+   <p class="sub">I'm Tanmay, a software and AI engineer with 3.9 years of professional experience, mostly in health tech. Now I'm looking for the next problem to work on.</p>
+   <div class="act"><a class="b main" href="https://drive.google.com/file/d/1yT4LeqzM-_81ce0Q78SXABIWUPBL9c2X/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Resume</a><button class="b" type="button" id="ask">Ask Martha, my AI agent</button></div>
+   <a class="tv" href="https://youtu.be/sPPA3gCBc3g" target="_blank" rel="noopener noreferrer"><img src="/site/abc15-valley-fever.jpg" alt=""><span><b>Featured on ABC15 Arizona</b><small>Valley Fever research interview</small></span></a>
+  </div>
+  <div class="pic"><pre aria-hidden="true" id="code"></pre><img src="/site/portrait.jpg" alt="Portrait of Tanmay Shelar"></div>
+ </div>
+ <div class="w"><div class="three">
+  <section><h2>What I've done</h2><p>Three years on live healthcare data at Zocdoc, then a master's in software engineering.</p><small>Arizona State University, 3.9 CGPA</small></section>
+  <section><h2>What I'm building</h2><p>Clinavis, an AI that turns one medical note into a summary for whoever reads it.</p></section>
+  <section><h2>What I'm looking for</h2><p>A full-time software or AI engineering role. I'm available now.</p><small>OPT, STEM extension eligible</small></section>
+ </div></div>
+<section class="now" id="work"><div class="w" id="clinavis"><div class="now-copy">
+ <p class="live"><span aria-hidden="true"></span>Now, I'm building Clinavis</p>
+ <h2>One medical note, written for whoever reads it.</h2>
+ <p>A doctor, a nurse and a patient each need something different from the same note. I lead a team of three building an AI that writes each of them their own summary.</p>
+ <details><summary>How it was built</summary><ul><li>Retrieval pipeline with FastAPI, pgvector and LangChain, working with Groq, Claude or OpenAI models.</li><li>Splits notes along their clinical structure, then ranks each part for the reader's role.</li><li>The AI critiques its own answer before showing it.</li><li>Separate views for physician, nurse, patient and admin, with role-based access.</li></ul><a href="https://github.com/1110tanmay/Clinavis.ai" target="_blank" rel="noopener noreferrer">Code on GitHub</a></details>
+</div>
+<div class="view"><div class="tabs" role="group" aria-label="Choose a reader"><button type="button" aria-pressed="true" data-v="0">What a doctor sees</button><button type="button" aria-pressed="false" data-v="1">What a patient sees</button></div>
+ <div class="cards"><img class="on" src="/site/clinavis-doctor.jpg" alt="Clinavis summary for a doctor: assessment, medications, diagnoses and plan"><img src="/site/clinavis-patient.jpg" alt="Clinavis assistant explaining a doctor's notes to a patient in simple language"></div></div>
+</div></section>
+<section class="w work"><h2>How I got here</h2><p>I love solving problems. These are the ones I've spent the most time with.</p>
+<div class="trail"><div class="when" aria-hidden="true"><b>2026</b><div><strong>Elder Abuse Atlas</strong><span>Software Developer</span></div></div><div class="paws" aria-hidden="true"></div><div>
+<!-- LOCAL AI AGENTS: add this stop, the third system in #inside, and a question in app.js once the details are ready. See BUILD.md. -->
+<article class="stop" id="atlas" data-year="2026"><div><div class="title"><b>Elder Abuse Atlas</b><span>Software Developer</span><span>2026</span></div><h3>Linking research notes to 3D bones</h3><p>Elder Abuse Atlas is a forensic research platform funded by the National Institute of Justice. I joined a team of 15+ contributors.</p><p>I made it possible to open a researcher's note and land on the exact spot on the 3D bone it describes.</p><details><summary>How it was built</summary><ul><li>Notes-to-3D link in Vue 3 and Three.js that opens an annotation at its saved location.</li><li>One set of validation rules shared by Java Spring Boot and TypeScript, tested with JUnit.</li><li>Playwright tests for a Bayesian diagnosis tool across two build flavors.</li></ul><a href="https://beta.boneatlas.org/ea-prod-c/feed" target="_blank" rel="noopener noreferrer">Try the beta</a></details></div><div class="shot"><img src="/site/atlas.jpg" alt="3D femur in the Elder Abuse Atlas viewer"></div></article>
+<article class="stop" id="heat" data-year="2025"><div><div class="title"><b>Smart Heat Tracker</b><span>Software Engineer (Contract), Arizona State University</span><span>January to September 2025</span></div><h3>Reading body heat from a watch</h3><p>You can't easily check your core body temperature while you're moving. I built an iPhone and Apple Watch app that estimates it from your heart rate, to within 0.2°C.</p><p>All the health data stays on your own device.</p><details><summary>How it was built</summary><ul><li>Swift app using the ECTemp algorithm with a Kalman filter on live heart-rate data.</li><li>HealthKit, SwiftUI and SQLite, handling 5+ readings a second with no cloud.</li><li>Works offline on the watch, then hands finished workouts to the iPhone.</li><li>Exports de-identified data for IRB-approved studies.</li></ul><a href="https://github.com/1110tanmay/SmartHeat-Tracker" target="_blank" rel="noopener noreferrer">Code on GitHub</a></details></div><div class="shot"><img class="phone" src="/site/phone-2.jpg" alt="Estimated core temperature on iPhone"><img class="watch" src="/site/watch-1.jpg" alt="Core temperature and heart rate on Apple Watch"></div></article>
+<article class="stop" id="zocdoc" data-year="2021"><div><div class="title"><b>Zocdoc</b><span>Senior Integration Support Specialist, Integration Engineering</span><span>2021 to 2024</span></div><h3>Keeping doctors' calendars right</h3><p>When a clinic's calendar and Zocdoc disagree, appointments fail. I spent three years keeping 30+ clinic systems in step, so bookings went through.</p><p>I also rebuilt a slow report. It used to take 5 hours to run. Now it takes 30 minutes.</p><details><summary>How it was built</summary><ul><li>Synchronizer logic for 30+ practice-management systems, with 99% uptime on real-time calendar sync.</li><li>An API audit tool in JavaScript, Retool and Postman that validated 50+ integrations and cut manual debugging by 80%.</li><li>30+ SQL queries tuned across patient and non-patient data, with controls against unauthorized exposure.</li></ul></details></div><figure class="shot word"><blockquote>“His collaboration with the IE team to find solutions to sync issues has helped reduce a lot of appointment failures and downtime for many of our clients.”</blockquote><figcaption>From my N'Sync MVP Award at Zocdoc</figcaption></figure></article>
+</div></div></section>
+<section class="w how" id="how"><h2>I like building things.</h2><p>Three things I care about when I do, each with a few lines of my own code.</p>
+<div class="how-grid"><div class="ideas">
+<article><h3><button type="button">Privacy by design</button></h3><p>Health data is personal. When it can stay on your own device, it does. When it can't, I lock it down.</p></article>
+<article><h3><button type="button">Production-tested</button></h3><p>I spent three years on systems that clinics relied on every day. When a sync fails, someone's appointment can fail with it, so I look for the failures first.</p></article>
+<article><h3><button type="button">AI you can check</button></h3><p>An answer is only useful if you can trust it. Mine starts from the source, picks what matters to the reader, then critiques itself.</p></article>
+</div><div class="reel"><div class="reel-in"></div><p aria-live="polite"></p></div></div></section>
+<section class="w inside" id="inside"><h2>Still curious? Look inside.</h2><p>Here's how the systems I've built work, one step at a time. The small print under each step is for engineers.</p>
+<div class="picks" role="group" aria-label="Choose a system"><button type="button" aria-pressed="true">Clinavis</button><button type="button" aria-pressed="false">Smart Heat Tracker</button><button type="button" class="go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.400L14 8Z"/></svg><span>Play it again</span></button></div>
+<div class="system" data-s="clinavis"><div class="groups" aria-hidden="true"><span style="grid-column:span 2">When a note arrives</span><span style="grid-column:span 4">When someone opens it</span></div>
+<div class="flow"><div class="loop" aria-hidden="true"><span>Not relevant enough? Look again.</span></div><ol>
+<li data-g="When a note arrives" ><b class="dot" aria-hidden="true">1</b><div><h3>Split</h3><p>A long note is cut into its natural parts: symptoms, findings, diagnosis, plan.</p><small>SOAP-aware chunking</small></div></li>
+<li><b class="dot" aria-hidden="true">2</b><div><h3>Store</h3><p>Each part is saved by meaning, so it can be found later without matching exact words.</p><small>sentence-transformers, pgvector</small></div></li>
+<li data-g="When someone opens it" ><b class="dot" aria-hidden="true">3</b><div><h3>Find</h3><p>Someone signs in. The system knows their role and pulls the parts that fit.</p><small>JWT, role-based access, cosine similarity</small></div></li>
+<li><b class="dot" aria-hidden="true">4</b><div><h3>Rank</h3><p>The parts that matter most to a doctor aren't the ones a patient needs, so they're reordered.</p><small>Role-weighted reranker</small></div></li>
+<li><b class="dot" aria-hidden="true">5</b><div><h3>Write</h3><p>A language model writes the summary for that one reader.</p><small>FastAPI, LangChain, one wrapper for every model</small></div></li>
+<li><b class="dot" aria-hidden="true">6</b><div><h3>Check</h3><p>The AI critiques its own answer. If it isn't relevant enough, it goes back to step 3.</p><small>Self-critique loop</small></div></li></ol><i class="token" aria-hidden="true"></i></div>
+<div class="why"><p><b>Why it's built this way</b>The language model sits behind a single wrapper, so we can switch between Groq, Claude and OpenAI without rebuilding the rest.</p></div></div>
+<div class="system" data-s="heat" hidden><div class="groups" aria-hidden="true"><span style="grid-column:span 3">On your wrist</span><span style="grid-column:span 3">On your iPhone</span></div>
+<div class="flow"><ol>
+<li data-g="On your wrist" ><b class="dot" aria-hidden="true">1</b><div><h3>Sense</h3><p>The watch reads your heart rate and other body signals while you work out.</p><small>Apple Watch sensors, HealthKit</small></div></li>
+<li><b class="dot" aria-hidden="true">2</b><div><h3>Estimate</h3><p>It works out your core temperature from your heart rate and smooths out noisy readings.</p><small>ECTemp algorithm, Kalman filter</small></div></li>
+<li><b class="dot" aria-hidden="true">3</b><div><h3>Keep going</h3><p>No phone nearby? The watch carries on by itself and holds on to the workout.</p><small>Offline-first watchOS app</small></div></li>
+<li data-g="On your iPhone" ><b class="dot" aria-hidden="true">4</b><div><h3>Hand over</h3><p>When you're done, the finished workout moves across to the iPhone.</p><small>WatchConnectivity</small></div></li>
+<li><b class="dot" aria-hidden="true">5</b><div><h3>Save</h3><p>The phone stores it locally. Nothing goes to a server.</p><small>SQLite</small></div></li>
+<li><b class="dot" aria-hidden="true">6</b><div><h3>Show</h3><p>You see your trends. Researchers can get an export with identities removed.</p><small>Swift Charts, CSV for IRB-approved studies</small></div></li></ol><i class="token" aria-hidden="true"></i></div>
+<div class="why"><p><b>Why it's built this way</b>There is no cloud, so no server ever holds anyone's health data.</p></div></div>
+</section>
+<section class="w study" id="education"><h2>Where I studied</h2><div>
+<article><h3>Arizona State University</h3><p>Master of Science, Computer Software Engineering</p><p class="soft">3.9 CGPA. I was also an instructional aide for a software engineering course, CSE 360, where I rebuilt the course's AI layer and held office hours.</p><span>2024 to 2026</span></article>
+<article><h3>Pune University</h3><p>Bachelor of Engineering, Electronics and Telecommunications</p><span>2017 to 2021</span></article></div></section>
+<section class="w news" id="news"><h2>On a personal note.</h2>
+<p>In the fall of 2025, I breathed in a fungus that lives in the soil. It became Valley Fever, and then it became life-threatening.</p>
+<div class="press"><a class="letter" href="https://medium.com/@1110tanmay/a-plot-in-my-life-ff86153e1eb5" target="_blank" rel="noopener noreferrer"><h3>A plot in my life</h3><p>I spent almost four months in the hospital. I signed up for my next semester while I was still a patient there.</p><p>I came home in February and finished that semester with a 4.0. In December 2026, I finished my master's.</p><small>Read the whole story on Medium</small></a>
+<a class="air" href="https://youtu.be/sPPA3gCBc3g" target="_blank" rel="noopener noreferrer"><span class="still"><img src="/site/abc15-valley-fever.jpg" alt="A dust storm rolling over the Phoenix area, from the ABC15 news segment"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40"/><path d="M32 24v32l26-16Z"/></svg></span><h3>Then I helped the people working on it</h3><p>My blood went to the National Institutes of Health for research, and I talked about the disease on ABC15 Arizona.</p><small>Watch the segment</small></a></div>
+<p class="so">Being the patient showed me how much gets lost between a chart and the person it describes. <a href="#clinavis">That's why I'm building Clinavis.</a></p>
+<p class="lighter"><span><b>On a lighter note,</b> as you can probably tell, I love cats. All pets, really. Go on, you can pet Martha.</span></p></section>
+<section class="end" id="contact"><div class="w"><div>
+<h2>Let's build something together.</h2>
+<p>I'm looking for a full-time software or AI engineering role, and I'm available now. Worst case, we exchange a few good emails.</p>
+<ul><li><a href="mailto:tshelar@asu.edu"><b>Email</b><span>tshelar@asu.edu</span></a></li><li><a href="https://linkedin.com/in/tanmay-shelar/" target="_blank" rel="noopener noreferrer"><b>LinkedIn</b><span>tanmay-shelar</span></a></li><li><a href="https://github.com/1110tanmay" target="_blank" rel="noopener noreferrer"><b>GitHub</b><span>1110tanmay</span></a></li><li><a href="https://drive.google.com/file/d/1yT4LeqzM-_81ce0Q78SXABIWUPBL9c2X/view?usp=sharing" target="_blank" rel="noopener noreferrer"><b>Resume</b><span>Latest version, PDF</span></a></li></ul></div>
+<div class="desk"><form class="slip" id="note"><svg class="deckle" aria-hidden="true"><filter id="deckle" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035 .045" numOctaves="4" seed="8"/><feDisplacementMap in="SourceGraphic" scale="11" xChannelSelector="R" yChannelSelector="G"/></filter></svg><i class="sheet" aria-hidden="true"></i><p class="hi">Hi Tanmay,</p>
+<label><span>Your message</span><textarea name="message" rows="5" required placeholder="Tell me about the role, or the problem you're solving."></textarea></label>
+<div class="two"><label><span>Your name</span><input name="name" autocomplete="name" required></label><label><span>Your email</span><input name="email" type="email" autocomplete="email" required></label></div>
+<input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="b main" type="submit">Send message</button><p class="err" role="alert" hidden>That didn't go through. Please email me at <a href="mailto:tshelar@asu.edu">tshelar@asu.edu</a>.</p><svg class="pen" viewBox="0 0 90 90" aria-hidden="true"><path d="M2 88 10 66 24 80Z" fill="#c98a5b"/><path d="M2 88 9 81" stroke="#17261e" stroke-width="2"/><path d="M10 66 66 10Q73 3 80 10T80 24L24 80Z" fill="#17392b"/><path d="M17 66 69 14" stroke="#4d7a63" stroke-width="3" stroke-linecap="round"/><path d="M52 24 66 38" stroke="#c98a5b" stroke-width="4"/></svg><p class="fine">It lands straight in my inbox. I reply within a day.</p></form>
+<div class="sent" role="status" tabindex="-1"></div></div>
+</div><footer class="w"><span>Tanmay Shelar</span><span>Designed and built with care in Tempe, Arizona.</span></footer></section>
+</main>
+
+<div class="chat" id="chat" role="dialog" aria-label="Chat with Martha" hidden><header><span>Martha, Tanmay's AI agent</span><button type="button" id="x" aria-label="Close chat">✕</button></header><div id="log" aria-live="polite"></div><form class="type" id="type"><input name="q" maxlength="400" autocomplete="off" aria-label="Your question for Martha" placeholder="Ask me anything about Tanmay"><button type="submit">Ask</button></form></div>
+<button id="orb" type="button" aria-label="Ask Martha, my AI agent" aria-expanded="false"></button>
+<script src="/site/martha.js"></script>
+<script src="/site/app.js"></script>
+<script src="/site/story.js"></script>
+</body></html>
