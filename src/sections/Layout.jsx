@@ -44,7 +44,7 @@ export function Nav() {
 export function Footer() {
   return (
     <footer className="wrap footer">
-      <span>© 2026 Tanmay Shelar</span>
+      <span>© 2027 Tanmay Shelar</span>
       <span>Designed and built with care in Tempe, Arizona.</span>
     </footer>
   );

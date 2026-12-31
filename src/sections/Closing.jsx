@@ -133,7 +133,7 @@ export function Contact() {
             style={{ margin: 0 }}
             parts={[{ text: "Let's build " }, { text: 'something together.', className: 'grad-text', style: { backgroundImage: 'linear-gradient(90deg, #2997ff, #bf5af2)' } }]}
           />
-          <SplitReveal style={{ margin: 0, fontSize: 19, lineHeight: 1.5, color: 'var(--text-2)', maxWidth: 520 }} delay={0.1}>Open to full-time Software Engineering and AI roles from December 2026. Worst case, we exchange a few good emails.</SplitReveal>
+          <SplitReveal style={{ margin: 0, fontSize: 19, lineHeight: 1.5, color: 'var(--text-2)', maxWidth: 520 }} delay={0.1}>Open to full-time Software Engineering and AI roles from January 11, 2027. Worst case, we exchange a few good emails.</SplitReveal>
           <nav aria-label="Profiles" style={{ display: 'flex', flexDirection: 'column', marginTop: 8, borderTop: '1px solid rgba(var(--ink), .1)' }}>
             {PROFILES.map((p) => (
               <a key={p.label} className="profile-row" href={p.href} {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
