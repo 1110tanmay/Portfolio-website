@@ -27,11 +27,11 @@ A single-page portfolio in **plain HTML, CSS and JavaScript**: beige handmade pa
 - **Reduced motion**: nothing moves by itself. Check this after changing any animation.
 - **Phone**: the "How I work" nav link is hidden below 560px on purpose.
 - **`og:image`** in `index.html` is an absolute URL. Update it if the domain changes.
-- **`src/` is the retired React site.** Nothing loads it. It stays until Tanmay approves the new design; then remove it, with the packages only it uses, in a separate commit.
+- **`src/` is the retired React site.** Nothing loads it. The new design was approved on December 31, 2026, so it can be removed, with the packages only it uses, in a separate commit.
 
 ## Facts
 
-Facts must come from the resume or the user: never invent any. Each fact can live in up to four places, so change all of them: `index.html` (including the meta tags), `QA` in `app.js`, `PROMPT` in `api/martha.js`, and the text inside `public/site/og.jpg`, which is a 1200×630 screenshot of the first screen. Until launch, the old site on `main` needs the same change in `src/`.
+Facts must come from the resume or the user: never invent any. Each fact can live in up to four places, so change all of them: `index.html` (including the meta tags), `QA` in `app.js`, `PROMPT` in `api/martha.js`, and the text inside `public/site/og.jpg`, which is a 1200×630 screenshot of the first screen.
 
 Confirmed by the user on December 31, 2026: 3.9 CGPA, 3.8 years of experience, start date January 11, 2027, 20+ Atlas contributors, and "Software Developer (Contract)" for the 2025 ASU role. For CSE 360 he did the MVC redesign and designed the AI system *with the professor*: don't say he built it alone. After January 11, 2027 the start date needs rewording.
 
@@ -57,8 +57,7 @@ Confirmed by the user on December 31, 2026: 3.9 CGPA, 3.8 years of experience, s
 ## Deployment
 
 - The site is hosted on Vercel (tanmayshelar.vercel.app) through its GitHub integration with `origin` = `github.com/1110tanmay/Portfolio-website`. There is no Vercel CLI or `vercel.json`, so deploying means pushing to GitHub. Vercel serves `main` about 30 seconds after a push.
-- **The new design is on the `new-design` branch** until Tanmay approves its Vercel preview. Don't merge it into `main` or push it there before that.
-- **For everything else, commit directly on `main` and push `main`**: `git push origin main`. The user asked for this in November 2026. The `upgrade` branch was used earlier and is no longer the working branch. The user prefers small commits that go straight to the live site.
+- **Commit directly on `main` and push `main`**: `git push origin main`. The user asked for this in November 2026. The `upgrade` branch was used earlier and is no longer the working branch. The user prefers small commits that go straight to the live site.
 - Git auth uses the macOS Keychain HTTPS credential, and there are no SSH keys. The repo owner is the GitHub account `1110tanmay`.
   - **Expired sign-in:** a push fails with "Invalid username or token" or "could not read Username". The user has to sign in again from their own terminal (a personal access token as the password) or through VS Code's Sync.
   - **Wrong account:** "Permission to 1110tanmay/Portfolio-website.git denied to tshelar" (403) means Keychain holds credentials for a different GitHub account (`tshelar`). The user must sign in as `1110tanmay`.
