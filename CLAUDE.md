@@ -43,8 +43,8 @@ Confirmed by the user on December 31, 2026: 3.9 CGPA, 3.8 years of experience, s
 ## Chatbot (Martha, Groq free tier)
 
 - Ready-made questions have fixed answers in `QA` and need no key. Typed questions go to `/api/martha`, which needs `GROQ_API_KEY`. Without it the function returns 500 and Martha says she lost her train of thought.
-- **`GROQ_API_KEY` is not set up yet.** The user chose to handle keys later. Never put a Groq key in browser code, or in a variable starting with `VITE_`, which Vite inlines into the bundle.
-- **Still to do for keys:** the old React site exposes its `VITE_GROQ_API_KEY` to every visitor. The Vercel key and the local `.env` key are different, and both need deleting at Groq. Then add a new `GROQ_API_KEY` in Vercel (Preview and Production), remove the old variable, and add a rate limit for `/api/martha` in Vercel's Firewall.
+- **`GROQ_API_KEY` has been set in Vercel since December 31, 2026.** After changing it, redeploy. Never put a Groq key in browser code, or in a variable starting with `VITE_`, which Vite inlines into the bundle.
+- Keep the temperature low and the "only from FACTS" rule in `PROMPT`: at 0.7 she invented hobbies and pets.
 - Models are tried in order (`MODELS` in `api/martha.js`), because Groq rate-limits each one separately. If Martha only gives the fallback once a key exists, check that the models still exist: `GET https://api.groq.com/openai/v1/models`.
 - `gpt-oss` reasoning tokens count toward `max_tokens`. Replies must be plain text, because the chat shows raw text.
 - The function only accepts requests whose `Origin` matches its own host.
